@@ -1,9 +1,14 @@
+import io
 import os
+import re
 import time
+import wave
+from functools import lru_cache
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -14,12 +19,49 @@ app = FastAPI()
 
 # PoC only: lets the frontend run from a different origin/port if you want
 # to open frontend/index.html separately. Lock this down in a real app.
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["X-Seconds"],  # /speak reports its timing in this header
+)
 
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 # gemini-2.5-flash is no longer offered to new API keys. "-lite" is fast (~2s);
 # set GEMINI_MODEL=gemini-3.5-flash in .env for the larger model (~4-5s).
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
+# Voice output: each provider's own text-to-speech model and voice.
+OPENAI_TTS_MODEL = os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts")
+OPENAI_TTS_VOICE = os.getenv("OPENAI_TTS_VOICE", "alloy")
+GEMINI_TTS_MODEL = os.getenv("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
+GEMINI_TTS_VOICE = os.getenv("GEMINI_TTS_VOICE", "Kore")
+
+
+# API clients are created once per process and reused (saves a TLS handshake
+# on every call). Each reads its key from the environment (.env).
+@lru_cache(maxsize=None)
+def openai_client():
+    from openai import OpenAI
+
+    return OpenAI()
+
+
+@lru_cache(maxsize=None)
+def gemini_client(api_version: str | None = None):
+    from google import genai
+    from google.genai import types
+
+    # The SDK's default retry policy can hang a request for minutes when Google
+    # is slow; cap it so the user sees an error instead of a spinner.
+    return genai.Client(
+        http_options=types.HttpOptions(
+            api_version=api_version,
+            timeout=25_000,
+            retry_options=types.HttpRetryOptions(attempts=2),
+        )
+    )
 
 # The "bilingual" logic lives entirely in this prompt.
 SYSTEM_PROMPT = (
@@ -31,10 +73,7 @@ SYSTEM_PROMPT = (
 
 
 def translate_openai(text: str) -> str:
-    from openai import OpenAI
-
-    client = OpenAI()  # reads OPENAI_API_KEY from the environment
-    resp = client.chat.completions.create(
+    resp = openai_client().chat.completions.create(
         model=OPENAI_MODEL,
         temperature=0,
         messages=[
@@ -46,18 +85,9 @@ def translate_openai(text: str) -> str:
 
 
 def translate_gemini(text: str) -> str:
-    from google import genai
     from google.genai import types
 
-    # Reads GEMINI_API_KEY from the environment. The SDK's default retry
-    # policy can hang a request for minutes when Google is slow; cap it so the
-    # user sees an error instead of a spinner (25s per attempt, 2 attempts).
-    client = genai.Client(
-        http_options=types.HttpOptions(
-            timeout=25_000, retry_options=types.HttpRetryOptions(attempts=2)
-        )
-    )
-    resp = client.models.generate_content(
+    resp = gemini_client().models.generate_content(
         model=GEMINI_MODEL,
         contents=text,
         config=types.GenerateContentConfig(
@@ -91,6 +121,77 @@ def translate(req: TranslateRequest):
         "provider": req.provider,
         "seconds": round(time.time() - start, 2),
     }
+
+
+# ---------------------------------------------------------------------------
+# Voice output: the translation read aloud by the same provider's TTS model.
+# ---------------------------------------------------------------------------
+def pcm_to_wav(pcm: bytes, rate: int, channels: int = 1, sample_width: int = 2) -> bytes:
+    """Wrap raw 16-bit PCM in a WAV container so a browser can play it."""
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(channels)
+        w.setsampwidth(sample_width)
+        w.setframerate(rate)
+        w.writeframes(pcm)
+    return buf.getvalue()
+
+
+def speak_openai(text: str) -> tuple[bytes, str]:
+    resp = openai_client().audio.speech.create(
+        model=OPENAI_TTS_MODEL, voice=OPENAI_TTS_VOICE, input=text, response_format="mp3"
+    )
+    return resp.content, "audio/mpeg"
+
+
+def speak_gemini(text: str) -> tuple[bytes, str]:
+    from google.genai import types
+
+    # The TTS models exist only on the v1beta API; the SDK's default version
+    # rejects speech_config ("Unknown name speechConfig").
+    resp = gemini_client("v1beta").models.generate_content(
+        model=GEMINI_TTS_MODEL,
+        contents=text,
+        config=types.GenerateContentConfig(
+            response_modalities=["AUDIO"],
+            speech_config=types.SpeechConfig(
+                voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=GEMINI_TTS_VOICE)
+                )
+            ),
+        ),
+    )
+    part = next(p for p in resp.candidates[0].content.parts if p.inline_data)
+    # Gemini returns raw PCM, e.g. "audio/L16;codec=pcm;rate=24000".
+    m = re.search(r"rate=(\d+)", part.inline_data.mime_type or "")
+    rate = int(m.group(1)) if m else 24000
+    return pcm_to_wav(part.inline_data.data, rate), "audio/wav"
+
+
+SPEAKERS = {"openai": speak_openai, "gemini": speak_gemini}
+
+
+class SpeakRequest(BaseModel):
+    text: str
+    provider: str = "openai"
+
+
+@app.post("/speak")
+def speak(req: SpeakRequest):
+    if req.provider not in SPEAKERS:
+        raise HTTPException(400, "Unknown provider")
+    if not req.text.strip():
+        raise HTTPException(400, "Empty text")
+    start = time.time()
+    try:
+        audio, mime = SPEAKERS[req.provider](req.text)
+    except Exception as e:  # PoC: just surface the error
+        raise HTTPException(500, f"{req.provider} voice failed: {e}")
+    return Response(
+        content=audio,
+        media_type=mime,
+        headers={"X-Seconds": str(round(time.time() - start, 2))},
+    )
 
 
 # Serve the frontend folder. Must come AFTER the API routes.

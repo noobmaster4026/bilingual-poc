@@ -13,9 +13,9 @@ Two models were put to the test: OpenAI's `gpt-4o-mini` and Google's `gemini-3.5
 
 ## 2. What was built
 
-A small web app: a FastAPI backend (`app.py`) with one endpoint, `POST /translate`, and a
-single page (`frontend/`) with a text box, a provider dropdown, a Translate button and a
-microphone button.
+A small web app: a FastAPI backend (`app.py`) with two endpoints, `POST /translate` and
+`POST /speak`, and a single page (`frontend/`) with a text box, a provider dropdown, a
+Translate button, a microphone button and a Speak button.
 
 How a request flows:
 
@@ -28,8 +28,16 @@ How a request flows:
    translate to natural Bangla; if Bangla, to natural English; keep names, numbers and
    tone; return only the translation.
 4. The page shows the translation and the time the call took.
+5. Voice output: the user clicks Speak, or, when the input came from the mic, it happens
+   on its own. The translation goes to `/speak` and comes back as audio from the same
+   provider's text-to-speech model: OpenAI `gpt-4o-mini-tts` (MP3), or Gemini
+   `gemini-2.5-flash-preview-tts`, which returns raw PCM that the backend wraps as WAV.
+   The browser plays it and shows the time next to the translation time.
 
-The model never sees audio. Typed and spoken input reach the model as identical text.
+The translation models never see audio. Typed and spoken input reach them as identical
+text; the voice models only ever receive the finished translation. Gemini's speech model is
+reachable only on the `v1beta` API version, and the `gemini-omni-flash-preview` model is
+not available on the free tier (quota error), so it was not used.
 
 Setup: Python 3.12 in a virtual environment (`.venv`), packages from `requirements.txt`,
 API keys in `.env` (`OPENAI_API_KEY`, `GEMINI_API_KEY`). Run with
@@ -212,14 +220,15 @@ Costs were not measured: Gemini ran on a free tier, OpenAI is paid per token.
 
 1. Rewrite the prompt for a conversation: pass the target language explicitly, pass a
    register setting, and include the last few messages as context.
-2. Have the page read the translation out loud (browser speech synthesis), completing the
-   speak, translate, hear loop.
+2. Judge the two voices on Bangla pronunciation and naturalness (the author). First timing
+   on one sentence: OpenAI about 3.9 s, Gemini about 4.9 s, on top of the translation.
 3. Benchmark `gemini-3.5-flash` with the same harness to see whether the corruption is a
    lite-model problem.
-4. Create the API clients once at startup instead of once per call, a small latency win
-   for both providers.
-5. Fill in the `better?` column for the 14 English-to-Bangla sentences to turn the style
+4. Fill in the `better?` column for the 14 English-to-Bangla sentences to turn the style
    observations into a score.
+
+Done since the first version of this report: voice output (6 December), and API clients
+are now created once per process instead of once per call.
 
 ## 8. Idiom tests (manual, in progress)
 
