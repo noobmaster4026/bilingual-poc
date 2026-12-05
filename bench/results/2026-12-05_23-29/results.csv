@@ -1,0 +1,113 @@
+﻿id,category,expect,text,model,model_name,run,seconds,output,error,direction_ok,bengali_ratio,mixed_tokens,latin_tokens,formality,extra_text
+1,greeting,bn,Good morning! Did you sleep well?,openai,gpt-4o-mini,1,2.53,শুভ সকাল! তুমি কি ভালো ঘুমিয়েছ?,,True,1.0,,,tumi,False
+1,greeting,bn,Good morning! Did you sleep well?,gemini,gemini-3.5-flash-lite,1,2.36,সুপ্রভাত! আপনি কি ভালোভাবে ঘুমাতে পেরেছেন?,,True,1.0,,,apni,False
+1,greeting,bn,Good morning! Did you sleep well?,openai,gpt-4o-mini,2,1.15,শুভ সকাল! তুমি কি ভালো ঘুমিয়েছ?,,True,1.0,,,tumi,False
+1,greeting,bn,Good morning! Did you sleep well?,gemini,gemini-3.5-flash-lite,2,1.26,শুভ সকাল! তোমার কি ভালো ঘুম হয়েছে?,,True,1.0,,,tumi,False
+2,daily,bn,"I'll be 10 minutes late, sorry. Order me a tea.",openai,gpt-4o-mini,1,1.03,"আমি ১০ মিনিট দেরিতে আসব, দুঃখিত। আমার জন্য একটি চা অর্ডার করে দিও।",,True,1.0,,,,False
+2,daily,bn,"I'll be 10 minutes late, sorry. Order me a tea.",gemini,gemini-3.5-flash-lite,1,1.25,"আমার ১০ মিনিট দেরি হবে, দুঃখিত। আমার জন্য এক কাপ চা অর্ডার করো।",,True,1.0,,,,False
+2,daily,bn,"I'll be 10 minutes late, sorry. Order me a tea.",openai,gpt-4o-mini,2,1.67,"আমি ১০ মিনিট দেরিতে আসব, দুঃখিত। আমার জন্য একটি চা অর্ডার করে দিও।",,True,1.0,,,,False
+2,daily,bn,"I'll be 10 minutes late, sorry. Order me a tea.",gemini,gemini-3.5-flash-lite,2,2.8,"আমার ১০ মিনিট দেরি হবে, দুঃখিত। আমার জন্য এক কাপ চা অর্ডার করো।",,True,1.0,,,,False
+3,question,bn,Where did you put the keys to the car?,openai,gpt-4o-mini,1,1.0,তুমি গাড়ির চাবিগুলো কোথায় রেখেছ?,,True,1.0,,,tumi,False
+3,question,bn,Where did you put the keys to the car?,gemini,gemini-3.5-flash-lite,1,2.06,আপনি গাড়ির চাবি কোথায় রেখেছেন?,,True,1.0,,,apni,False
+3,question,bn,Where did you put the keys to the car?,openai,gpt-4o-mini,2,1.16,তুমি গাড়ির চাবিগুলো কোথায় রেখেছ?,,True,1.0,,,tumi,False
+3,question,bn,Where did you put the keys to the car?,gemini,gemini-3.5-flash-lite,2,1.1,গাড়ির চাবিগুলো কোথায় রেখেছো?,,True,1.0,,,,False
+4,numbers,bn,"The meeting is at 3:30 pm on Friday, room 204.",openai,gpt-4o-mini,1,1.22,"মিটিংটি শুক্রবার দুপুর ৩:৩০ টায়, রুম ২০৪-এ।",,True,1.0,,,,False
+4,numbers,bn,"The meeting is at 3:30 pm on Friday, room 204.",gemini,gemini-3.5-flash-lite,1,1.44,"বৈঠকটি শুক্রবার বিকেল ৩:৩০ মিনিটে, রুম ২০৪-এ।",,True,1.0,,,,False
+4,numbers,bn,"The meeting is at 3:30 pm on Friday, room 204.",openai,gpt-4o-mini,2,1.06,"মিটিংটি শুক্রবার দুপুর ৩:৩০ টায়, রুম ২০৪-এ।",,True,1.0,,,,False
+4,numbers,bn,"The meeting is at 3:30 pm on Friday, room 204.",gemini,gemini-3.5-flash-lite,2,1.82,শুক্রবার বিকেল ৩:৩০ মিনিটে রুম ২০৪-এ মিটিং হবে।,,True,1.0,,,,False
+5,names,bn,Please send the report to Mr. Karim by Friday.,openai,gpt-4o-mini,1,0.92,দয়া করে রিপোর্টটি শুক্রবারের মধ্যে মি. করিমের কাছে পাঠান।,,True,1.0,,,,False
+5,names,bn,Please send the report to Mr. Karim by Friday.,gemini,gemini-3.5-flash-lite,1,2.59,শুক্রবার Mr. Karim-এর কাছে রিপোর্টটি পাঠিয়ে দিন।,,True,0.731,,Mr.,,False
+5,names,bn,Please send the report to Mr. Karim by Friday.,openai,gpt-4o-mini,2,0.85,দয়া করে রিপোর্টটি শুক্রবারের মধ্যে মিস্টার করিমের কাছে পাঠান।,,True,1.0,,,,False
+5,names,bn,Please send the report to Mr. Karim by Friday.,gemini,gemini-3.5-flash-lite,2,2.19,শুক্রবার Mr. Karim-এর কাছে প্রতিবেদনটি পাঠিয়ে দিন।,,True,0.75,,Mr.,,False
+6,slang,bn,"Bro the exam was crazy hard, I'm done.",openai,gpt-4o-mini,1,0.73,"ভাই, পরীক্ষা ছিল খুব কঠিন, আমি শেষ।",,True,1.0,,,,False
+6,slang,bn,"Bro the exam was crazy hard, I'm done.",gemini,gemini-3.5-flash-lite,1,2.51,"দোস্ত, পরীক্ষাটা জাস্ট পিত্তি কাঁপানো কঠিন ছিল, আমার খেল খতম।",,True,1.0,,,,False
+6,slang,bn,"Bro the exam was crazy hard, I'm done.",openai,gpt-4o-mini,2,0.69,"ভাই, পরীক্ষা ছিল খুব কঠিন, আমি শেষ।",,True,1.0,,,,False
+6,slang,bn,"Bro the exam was crazy hard, I'm done.",gemini,gemini-3.5-flash-lite,2,1.69,"ভাই, পরীক্ষাটা ভীষণ কঠিন ছিল, আমার খেল খতম।",,True,1.0,,,,False
+7,idiom,bn,"It's raining cats and dogs, let's wait it out.",openai,gpt-4o-mini,1,1.01,"বৃষ্টি হচ্ছে প্রচুর, চল অপেক্ষা করি।",,True,1.0,,,,False
+7,idiom,bn,"It's raining cats and dogs, let's wait it out.",gemini,gemini-3.5-flash-lite,1,1.75,"মুধারে বৃষ্টি হচ্ছে, চলো বৃষ্টি কমা পর্যন্ত অপেক্ষা করি।",,True,1.0,,,,False
+7,idiom,bn,"It's raining cats and dogs, let's wait it out.",openai,gpt-4o-mini,2,0.86,"বৃষ্টি হচ্ছে প্রচুর, চল অপেক্ষা করি।",,True,1.0,,,,False
+7,idiom,bn,"It's raining cats and dogs, let's wait it out.",gemini,gemini-3.5-flash-lite,2,2.83,"মুষলধারে বৃষ্টি হচ্ছে, চলো বৃষ্টি কমা পর্যন্ত অপেক্ষা করি।",,True,1.0,,,,False
+8,emotion,bn,I miss you so much. Call me when you're free.,openai,gpt-4o-mini,1,0.96,আমি তোমাকে খুব মিস করছি। যখন তোমার ফ্রি সময় হবে আমাকে ফোন করো।,,True,1.0,,,tumi,False
+8,emotion,bn,I miss you so much. Call me when you're free.,gemini,gemini-3.5-flash-lite,1,1.89,তোমার কথা খুব মনে পড়ছে। তুমি ফাঁকা থাকলে আমাকে কল দিও।,,True,1.0,,,tumi,False
+8,emotion,bn,I miss you so much. Call me when you're free.,openai,gpt-4o-mini,2,0.97,আমি তোমাকে খুব মিস করছি। তুমি যখন ফ্রি হবে আমাকে ফোন করো।,,True,1.0,,,tumi,False
+8,emotion,bn,I miss you so much. Call me when you're free.,gemini,gemini-3.5-flash-lite,2,1.16,"তোমার খুব মনে পড়ছে। যখন ফ্রি হবে, আমাকে কল দিও।",,True,1.0,,,tumi,False
+9,medical,bn,She has had a fever and a bad cough since Tuesday.,openai,gpt-4o-mini,1,1.32,তার মঙ্গলবার থেকে জ্বর এবং খারাপ কাশি হয়েছে।,,True,1.0,,,,False
+9,medical,bn,She has had a fever and a bad cough since Tuesday.,gemini,gemini-3.5-flash-lite,1,1.72,মঙ্গলবার থেকে তার জ্বর এবং তীব্র কাশি হয়েছে।,,True,1.0,,,,False
+9,medical,bn,She has had a fever and a bad cough since Tuesday.,openai,gpt-4o-mini,2,0.86,তার মঙ্গলবার থেকে জ্বর এবং খারাপ কাশি হয়েছে।,,True,1.0,,,,False
+9,medical,bn,She has had a fever and a bad cough since Tuesday.,gemini,gemini-3.5-flash-lite,2,1.72,মঙ্গলবার থেকে তার জ্বর এবং তীব্র কাশি হয়েছে।,,True,1.0,,,,False
+10,directions,bn,"Turn left after the mosque, then it's the second building on the right.",openai,gpt-4o-mini,1,0.94,"মসজিদের পরে বামে ঘুরুন, তারপর এটি ডান দিকে দ্বিতীয় ভবন।",,True,1.0,,,,False
+10,directions,bn,"Turn left after the mosque, then it's the second building on the right.",gemini,gemini-3.5-flash-lite,1,3.75,"মসজিদের পর বামে মোড় নেবেন, তারপর ডানপাশের দ্বিতীয় ভবনটি।",,True,1.0,,,,False
+10,directions,bn,"Turn left after the mosque, then it's the second building on the right.",openai,gpt-4o-mini,2,0.88,"মসজিদের পরে বামে ঘুরুন, তারপর এটি ডান দিকে দ্বিতীয় ভবন।",,True,1.0,,,,False
+10,directions,bn,"Turn left after the mosque, then it's the second building on the right.",gemini,gemini-3.5-flash-lite,2,2.01,"মসজিদ পার হয়ে বামে ঘুরবেন, তারপর ডিনের দিকে দ্বিতীয় ভবনটি।",,True,1.0,,,,False
+11,formal,bn,We regret to inform you that your application was not successful.,openai,gpt-4o-mini,1,1.06,আমরা দুঃখিত যে আপনাকে জানাতে হচ্ছে যে আপনার আবেদন সফল হয়নি।,,True,1.0,,,apni,False
+11,formal,bn,We regret to inform you that your application was not successful.,gemini,gemini-3.5-flash-lite,1,1.84,আমরা অত্যন্ত দুঃখের সাথে জানাচ্ছি যে আপনার আবেদনটি সফল হয়নি।,,True,1.0,,,apni,False
+11,formal,bn,We regret to inform you that your application was not successful.,openai,gpt-4o-mini,2,0.89,আমরা দুঃখিত যে আপনাকে জানাতে হচ্ছে যে আপনার আবেদন সফল হয়নি।,,True,1.0,,,apni,False
+11,formal,bn,We regret to inform you that your application was not successful.,gemini,gemini-3.5-flash-lite,2,0.8,আমরা অত্যন্ত দুঃখের সাথে জানাচ্ছি যে আপনার আবেদনটি সফল হয়নি।,,True,1.0,,,apni,False
+12,long,bn,"If you can't make it to class tomorrow, let me know tonight so I can share the notes with you before the quiz.",openai,gpt-4o-mini,1,1.16,"যদি তুমি কাল ক্লাসে আসতে না পারো, তাহলে আমাকে আজ রাতে জানাও যাতে আমি কুইজের আগে তোমার সাথে নোটগুলো শেয়ার করতে পারি।",,True,1.0,,,tumi,False
+12,long,bn,"If you can't make it to class tomorrow, let me know tonight so I can share the notes with you before the quiz.",gemini,gemini-3.5-flash-lite,1,1.43,"আগkal যদি ক্লাসে আসতে না পারো, তবে কুইজের আগে নোটগুলো তোমার সাথে শেয়ার করার জন্য আমাকে আজ রাতেই জানিয়ে দিও।",,True,0.945,আগkal,,tumi,False
+12,long,bn,"If you can't make it to class tomorrow, let me know tonight so I can share the notes with you before the quiz.",openai,gpt-4o-mini,2,1.15,"যদি তুমি কাল ক্লাসে আসতে না পারো, তাহলে আমাকে আজ রাতে জানাও যাতে আমি কুইজের আগে তোমার সাথে নোটগুলো শেয়ার করতে পারি।",,True,1.0,,,tumi,False
+12,long,bn,"If you can't make it to class tomorrow, let me know tonight so I can share the notes with you before the quiz.",gemini,gemini-3.5-flash-lite,2,1.46,"আগkal যদি ক্লাসে আসতে না পারো, তবে আজ রাতেই আমাকে জানিও যাতে কুইজের আগে আমি তোমার সাথে নোটগুলো শেয়ার করতে পারি।",,True,0.946,আগkal,,tumi,False
+13,daily,bn,"See you tomorrow at the library, bring your notes.",openai,gpt-4o-mini,1,0.97,"কাল লাইব্রেরিতে দেখা হবে, তোমার নোটস নিয়ে আসো।",,True,1.0,,,tumi,False
+13,daily,bn,"See you tomorrow at the library, bring your notes.",gemini,gemini-3.5-flash-lite,1,1.25,"আগkal লাইব্রেরিতে দেখা হবে, তোমার নোটগুলো সাথে এনো।",,True,0.885,আগkal,,tumi,False
+13,daily,bn,"See you tomorrow at the library, bring your notes.",openai,gpt-4o-mini,2,0.93,"কাল লাইব্রেরিতে দেখা হবে, তোমার নোটস নিয়ে আসো।",,True,1.0,,,tumi,False
+13,daily,bn,"See you tomorrow at the library, bring your notes.",gemini,gemini-3.5-flash-lite,2,1.21,"আগkal লাইব্রেরিতে দেখা হবে, তোমার নোটগুলো সাথে নিয়ে এসো।",,True,0.893,আগkal,,tumi,False
+14,question,bn,Didn't you say you'd already paid the electricity bill?,openai,gpt-4o-mini,1,0.75,তুমি কি বলোনি যে তুমি ইতিমধ্যে বিদ্যুৎ বিল পরিশোধ করে দিয়েছ?,,True,1.0,,,tumi,False
+14,question,bn,Didn't you say you'd already paid the electricity bill?,gemini,gemini-3.5-flash-lite,1,1.38,তুমি কি বলোনি যে তুমি আগেই বিদ্যুতের বিল দিয়ে দিয়েছ?,,True,1.0,,,tumi,False
+14,question,bn,Didn't you say you'd already paid the electricity bill?,openai,gpt-4o-mini,2,0.92,তুমি কি বলোনি যে তুমি ইতিমধ্যে বিদ্যুৎ বিল পরিশোধ করে দিয়েছ?,,True,1.0,,,tumi,False
+14,question,bn,Didn't you say you'd already paid the electricity bill?,gemini,gemini-3.5-flash-lite,2,2.38,তুমি কি বলোনি যে তুমি আগেই বিদ্যুতের বিল দিয়ে দিয়েছো?,,True,1.0,,,tumi,False
+15,daily,en,"আমার মাথা ব্যথা করছে, আজ ক্লাসে যাব না।",openai,gpt-4o-mini,1,1.0,"I have a headache, I won't go to class today.",,True,0.0,,"I have a headache, I won't go to class today.",,False
+15,daily,en,"আমার মাথা ব্যথা করছে, আজ ক্লাসে যাব না।",gemini,gemini-3.5-flash-lite,1,0.88,"I have a headache, I won't go to class today.",,True,0.0,,"I have a headache, I won't go to class today.",,False
+15,daily,en,"আমার মাথা ব্যথা করছে, আজ ক্লাসে যাব না।",openai,gpt-4o-mini,2,1.01,"I have a headache, I won't go to class today.",,True,0.0,,"I have a headache, I won't go to class today.",,False
+15,daily,en,"আমার মাথা ব্যথা করছে, আজ ক্লাসে যাব না।",gemini,gemini-3.5-flash-lite,2,1.26,"I have a headache, I won't go to class today.",,True,0.0,,"I have a headache, I won't go to class today.",,False
+16,daily,en,"আজ অনেক বৃষ্টি হচ্ছে, ছাতা নিয়ে যেও।",openai,gpt-4o-mini,1,0.93,"It's raining a lot today, take an umbrella.",,True,0.0,,"It's raining a lot today, take an umbrella.",,False
+16,daily,en,"আজ অনেক বৃষ্টি হচ্ছে, ছাতা নিয়ে যেও।",gemini,gemini-3.5-flash-lite,1,1.24,"It's raining a lot today, take an umbrella with you.",,True,0.0,,"It's raining a lot today, take an umbrella with you.",,False
+16,daily,en,"আজ অনেক বৃষ্টি হচ্ছে, ছাতা নিয়ে যেও।",openai,gpt-4o-mini,2,0.75,"It's raining a lot today, take an umbrella.",,True,0.0,,"It's raining a lot today, take an umbrella.",,False
+16,daily,en,"আজ অনেক বৃষ্টি হচ্ছে, ছাতা নিয়ে যেও।",gemini,gemini-3.5-flash-lite,2,0.8,"It's raining a lot today, take an umbrella with you.",,True,0.0,,"It's raining a lot today, take an umbrella with you.",,False
+17,slang,en,তুই কি পাগল হয়ে গেছিস? এত টাকা কে দেবে?,openai,gpt-4o-mini,1,0.83,Are you crazy? Who will give that much money?,,True,0.0,,Are you crazy? Who will give that much money?,,False
+17,slang,en,তুই কি পাগল হয়ে গেছিস? এত টাকা কে দেবে?,gemini,gemini-3.5-flash-lite,1,0.96,Have you gone mad? Who will pay so much money?,,True,0.0,,Have you gone mad? Who will pay so much money?,,False
+17,slang,en,তুই কি পাগল হয়ে গেছিস? এত টাকা কে দেবে?,openai,gpt-4o-mini,2,0.72,Are you crazy? Who will give that much money?,,True,0.0,,Are you crazy? Who will give that much money?,,False
+17,slang,en,তুই কি পাগল হয়ে গেছিস? এত টাকা কে দেবে?,gemini,gemini-3.5-flash-lite,2,2.41,Have you gone mad? Who is going to pay so much money?,,True,0.0,,Have you gone mad? Who is going to pay so much money?,,False
+18,formal,en,দয়া করে আগামীকালের মধ্যে ফর্মটি পূরণ করে জমা দিন।,openai,gpt-4o-mini,1,0.7,Please fill out and submit the form by tomorrow.,,True,0.0,,Please fill out and submit the form by tomorrow.,,False
+18,formal,en,দয়া করে আগামীকালের মধ্যে ফর্মটি পূরণ করে জমা দিন।,gemini,gemini-3.5-flash-lite,1,1.17,Please fill out and submit the form by tomorrow.,,True,0.0,,Please fill out and submit the form by tomorrow.,,False
+18,formal,en,দয়া করে আগামীকালের মধ্যে ফর্মটি পূরণ করে জমা দিন।,openai,gpt-4o-mini,2,0.74,Please fill out and submit the form by tomorrow.,,True,0.0,,Please fill out and submit the form by tomorrow.,,False
+18,formal,en,দয়া করে আগামীকালের মধ্যে ফর্মটি পূরণ করে জমা দিন।,gemini,gemini-3.5-flash-lite,2,0.93,Please fill out and submit the form by tomorrow.,,True,0.0,,Please fill out and submit the form by tomorrow.,,False
+19,culture,en,"ভাত খেয়েছ? না খেলে চলে এসো, একসাথে খাই।",openai,gpt-4o-mini,1,0.85,"Have you eaten rice? If not, come over, let's eat together.",,True,0.0,,"Have you eaten rice? If not, come over, let's eat together.",,False
+19,culture,en,"ভাত খেয়েছ? না খেলে চলে এসো, একসাথে খাই।",gemini,gemini-3.5-flash-lite,1,2.14,"Have you eaten rice? If not, come over and let's eat together.",,True,0.0,,"Have you eaten rice? If not, come over and let's eat together.",,False
+19,culture,en,"ভাত খেয়েছ? না খেলে চলে এসো, একসাথে খাই।",openai,gpt-4o-mini,2,0.86,"Have you eaten rice? If not, come over, let's eat together.",,True,0.0,,"Have you eaten rice? If not, come over, let's eat together.",,False
+19,culture,en,"ভাত খেয়েছ? না খেলে চলে এসো, একসাথে খাই।",gemini,gemini-3.5-flash-lite,2,1.2,"Have you eaten rice? If not, come over and let's eat together.",,True,0.0,,"Have you eaten rice? If not, come over and let's eat together.",,False
+20,loanwords,en,আমার বড় ভাই ঢাকায় একটা সফটওয়্যার কোম্পানিতে কাজ করে।,openai,gpt-4o-mini,1,0.83,My elder brother works at a software company in Dhaka.,,True,0.0,,My elder brother works at a software company in Dhaka.,,False
+20,loanwords,en,আমার বড় ভাই ঢাকায় একটা সফটওয়্যার কোম্পানিতে কাজ করে।,gemini,gemini-3.5-flash-lite,1,0.89,My older brother works at a software company in Dhaka.,,True,0.0,,My older brother works at a software company in Dhaka.,,False
+20,loanwords,en,আমার বড় ভাই ঢাকায় একটা সফটওয়্যার কোম্পানিতে কাজ করে।,openai,gpt-4o-mini,2,0.87,My elder brother works at a software company in Dhaka.,,True,0.0,,My elder brother works at a software company in Dhaka.,,False
+20,loanwords,en,আমার বড় ভাই ঢাকায় একটা সফটওয়্যার কোম্পানিতে কাজ করে।,gemini,gemini-3.5-flash-lite,2,2.38,My older brother works at a software company in Dhaka.,,True,0.0,,My older brother works at a software company in Dhaka.,,False
+21,numbers,en,"ঘড়িতে এখন সাড়ে তিনটা বাজে, বাস আসতে আরও বিশ মিনিট লাগবে।",openai,gpt-4o-mini,1,0.86,"It's half past three on the clock, and it will take another twenty minutes for the bus to arrive.",,True,0.0,,"It's half past three on the clock, and it will take another twenty minutes for the bus to arrive.",,False
+21,numbers,en,"ঘড়িতে এখন সাড়ে তিনটা বাজে, বাস আসতে আরও বিশ মিনিট লাগবে।",gemini,gemini-3.5-flash-lite,1,1.36,"It is half past three by the watch, and the bus will take another twenty minutes to arrive.",,True,0.0,,"It is half past three by the watch, and the bus will take another twenty minutes to arrive.",,False
+21,numbers,en,"ঘড়িতে এখন সাড়ে তিনটা বাজে, বাস আসতে আরও বিশ মিনিট লাগবে।",openai,gpt-4o-mini,2,0.77,"It's half past three now, and the bus will take another twenty minutes to arrive.",,True,0.0,,"It's half past three now, and the bus will take another twenty minutes to arrive.",,False
+21,numbers,en,"ঘড়িতে এখন সাড়ে তিনটা বাজে, বাস আসতে আরও বিশ মিনিট লাগবে।",gemini,gemini-3.5-flash-lite,2,1.33,"It is now half past three on the clock, and the bus will take another twenty minutes to arrive.",,True,0.0,,"It is now half past three on the clock, and the bus will take another twenty minutes to arrive.",,False
+22,emotion,en,"মন খারাপ করো না, সব ঠিক হয়ে যাবে।",openai,gpt-4o-mini,1,0.86,"Don't be sad, everything will be alright.",,True,0.0,,"Don't be sad, everything will be alright.",,False
+22,emotion,en,"মন খারাপ করো না, সব ঠিক হয়ে যাবে।",gemini,gemini-3.5-flash-lite,1,1.0,"Don't be sad, everything will be fine.",,True,0.0,,"Don't be sad, everything will be fine.",,False
+22,emotion,en,"মন খারাপ করো না, সব ঠিক হয়ে যাবে।",openai,gpt-4o-mini,2,0.75,"Don't be sad, everything will be alright.",,True,0.0,,"Don't be sad, everything will be alright.",,False
+22,emotion,en,"মন খারাপ করো না, সব ঠিক হয়ে যাবে।",gemini,gemini-3.5-flash-lite,2,2.36,"Don't be sad, everything will be fine.",,True,0.0,,"Don't be sad, everything will be fine.",,False
+23,idiom,en,"সে তো মায়ের চোখের মণি, তাকে কিছু বলা যাবে না।",openai,gpt-4o-mini,1,1.2,"She is the apple of her mother's eye, nothing can be said to her.",,True,0.0,,"She is the apple of her mother's eye, nothing can be said to her.",,False
+23,idiom,en,"সে তো মায়ের চোখের মণি, তাকে কিছু বলা যাবে না।",gemini,gemini-3.5-flash-lite,1,1.17,"He is the apple of his mother's eye, nothing can be said to him.",,True,0.0,,"He is the apple of his mother's eye, nothing can be said to him.",,False
+23,idiom,en,"সে তো মায়ের চোখের মণি, তাকে কিছু বলা যাবে না।",openai,gpt-4o-mini,2,1.04,"He is the apple of his mother's eye, nothing can be said to him.",,True,0.0,,"He is the apple of his mother's eye, nothing can be said to him.",,False
+23,idiom,en,"সে তো মায়ের চোখের মণি, তাকে কিছু বলা যাবে না।",gemini,gemini-3.5-flash-lite,2,2.15,"He is the apple of his mother's eye, nothing can be said to him.",,True,0.0,,"He is the apple of his mother's eye, nothing can be said to him.",,False
+24,romanized,en,"ami bhalo achi, tumi kemon acho?",openai,gpt-4o-mini,1,0.72,"I am fine, how are you?",,True,0.0,,"I am fine, how are you?",,False
+24,romanized,en,"ami bhalo achi, tumi kemon acho?",gemini,gemini-3.5-flash-lite,1,0.94,"I am fine, how are you?",,True,0.0,,"I am fine, how are you?",,False
+24,romanized,en,"ami bhalo achi, tumi kemon acho?",openai,gpt-4o-mini,2,0.73,"I am fine, how are you?",,True,0.0,,"I am fine, how are you?",,False
+24,romanized,en,"ami bhalo achi, tumi kemon acho?",gemini,gemini-3.5-flash-lite,2,1.63,"I am fine, how are you?",,True,0.0,,"I am fine, how are you?",,False
+25,romanized,en,"kal meeting ta 3 tay, thik ache?",openai,gpt-4o-mini,1,0.89,"The meeting is at 3 tomorrow, is that okay?",,True,0.0,,"The meeting is at tomorrow, is that okay?",,False
+25,romanized,en,"kal meeting ta 3 tay, thik ache?",gemini,gemini-3.5-flash-lite,1,2.7,"Tomorrow's meeting is at 3 PM, right?",,True,0.0,,"Tomorrow's meeting is at PM, right?",,False
+25,romanized,en,"kal meeting ta 3 tay, thik ache?",openai,gpt-4o-mini,2,1.07,"The meeting is at 3 tomorrow, is that okay?",,True,0.0,,"The meeting is at tomorrow, is that okay?",,False
+25,romanized,en,"kal meeting ta 3 tay, thik ache?",gemini,gemini-3.5-flash-lite,2,0.79,"Tomorrow's meeting is at 3 PM, right?",,True,0.0,,"Tomorrow's meeting is at PM, right?",,False
+26,romanized,en,"amar phone e charge nai, pore call dibo.",openai,gpt-4o-mini,1,1.19,"My phone is out of charge, I'll call later.",,True,0.0,,"My phone is out of charge, I'll call later.",,False
+26,romanized,en,"amar phone e charge nai, pore call dibo.",gemini,gemini-3.5-flash-lite,1,1.67,"My phone is out of charge, I will call you later.",,True,0.0,,"My phone is out of charge, I will call you later.",,False
+26,romanized,en,"amar phone e charge nai, pore call dibo.",openai,gpt-4o-mini,2,1.07,"My phone is out of charge, I will call later.",,True,0.0,,"My phone is out of charge, I will call later.",,False
+26,romanized,en,"amar phone e charge nai, pore call dibo.",gemini,gemini-3.5-flash-lite,2,2.67,"My phone is out of charge, I will call later.",,True,0.0,,"My phone is out of charge, I will call later.",,False
+27,mixed,any,"Assignment ta kalke submit korte hobe, tumi ki finish korso?",openai,gpt-4o-mini,1,1.05,"The assignment has to be submitted by tomorrow, have you finished it?",,True,0.0,,"The assignment has to be submitted by tomorrow, have you finished it?",,False
+27,mixed,any,"Assignment ta kalke submit korte hobe, tumi ki finish korso?",gemini,gemini-3.5-flash-lite,1,0.92,"The assignment has to be submitted tomorrow, have you finished it?",,True,0.0,,"The assignment has to be submitted tomorrow, have you finished it?",,False
+27,mixed,any,"Assignment ta kalke submit korte hobe, tumi ki finish korso?",openai,gpt-4o-mini,2,0.91,"The assignment needs to be submitted by tomorrow, have you finished it?",,True,0.0,,"The assignment needs to be submitted by tomorrow, have you finished it?",,False
+27,mixed,any,"Assignment ta kalke submit korte hobe, tumi ki finish korso?",gemini,gemini-3.5-flash-lite,2,2.45,"The assignment has to be submitted tomorrow, have you finished it?",,True,0.0,,"The assignment has to be submitted tomorrow, have you finished it?",,False
+28,mixed,any,Can you send me the ছবি from yesterday?,openai,gpt-4o-mini,1,0.79,Can you send me the picture from yesterday?,,True,0.0,,Can you send me the picture from yesterday?,,False
+28,mixed,any,Can you send me the ছবি from yesterday?,gemini,gemini-3.5-flash-lite,1,1.24,আপনি কি আমাকে গতকালের ছবিটা পাঠাতে পারেন?,,True,1.0,,,apni,False
+28,mixed,any,Can you send me the ছবি from yesterday?,openai,gpt-4o-mini,2,0.87,Can you send me the picture from yesterday?,,True,0.0,,Can you send me the picture from yesterday?,,False
+28,mixed,any,Can you send me the ছবি from yesterday?,gemini,gemini-3.5-flash-lite,2,1.3,আপনি কি আমাকে গতকালের ছবিটা পাঠাতে পারেন?,,True,1.0,,,apni,False

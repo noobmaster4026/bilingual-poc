@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilingual PoC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>English &harr; Bangla translator (PoC)</h2>
+
+  <textarea id="text" placeholder="Type English or Bangla..."></textarea>
+
+  <select id="provider">
+    <option value="gemini" selected>Gemini</option>
+    <option value="openai">OpenAI</option>
+  </select>
+  <button id="btn">Translate</button>
+
+  <!-- Voice input. The browser's speech recogniser cannot auto-detect the
+       language, so the speaker picks it here. -->
+  <button id="micbtn" title="Speak instead of typing">🎙️</button>
+  <select id="miclang" title="Language you will speak">
+    <option value="en-US">English</option>
+    <option value="bn-BD">বাংলা</option>
+  </select>
+  <small id="micstatus"></small>
+
+  <div id="out"></div>
+  <small id="meta"></small>
+
+  <script src="script.js"></script>
+</body>
+</html>

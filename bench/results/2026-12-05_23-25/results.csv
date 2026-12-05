@@ -1,0 +1,5 @@
+﻿id,category,expect,text,model,model_name,run,seconds,output,error,direction_ok,bengali_ratio,mixed_tokens,latin_tokens,formality,extra_text
+13,daily,bn,"See you tomorrow at the library, bring your notes.",openai,gpt-4o-mini,1,3.43,"কাল লাইব্রেরিতে দেখা হবে, তোমার নোটগুলো নিয়ে আসো।",,True,1.0,,,tumi,False
+13,daily,bn,"See you tomorrow at the library, bring your notes.",gemini,gemini-3.5-flash-lite,1,2.78,"আগkal লাইব্রেরিতে দেখা হবে, তোমার নোটগুলো সাথে এনো।",,True,0.885,আগkal,,tumi,False
+16,daily,en,"আজ অনেক বৃষ্টি হচ্ছে, ছাতা নিয়ে যেও।",openai,gpt-4o-mini,1,1.66,"It's raining a lot today, take an umbrella.",,True,0.0,,"It's raining a lot today, take an umbrella.",,False
+16,daily,en,"আজ অনেক বৃষ্টি হচ্ছে, ছাতা নিয়ে যেও।",gemini,gemini-3.5-flash-lite,1,0.9,"It's raining a lot today, take an umbrella with you.",,True,0.0,,"It's raining a lot today, take an umbrella with you.",,False

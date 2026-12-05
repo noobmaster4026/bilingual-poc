@@ -1,0 +1,8 @@
+# Secrets - never commit these
+.env
+apikeys.txt
+
+# Python
+.venv/
+__pycache__/
+*.pyc
