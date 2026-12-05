@@ -7,12 +7,23 @@ const providerEl = document.getElementById("provider");
 const outEl = document.getElementById("out");
 const metaEl = document.getElementById("meta");
 const btn = document.getElementById("btn");
+const speakBtn = document.getElementById("speakbtn");
+const player = document.getElementById("player");
 
-btn.addEventListener("click", translate);
+// The last successful translation and which provider made it, so the voice
+// output always matches the model that translated (even if the dropdown changes).
+let lastTranslation = "";
+let lastProvider = "";
 
-async function translate() {
+btn.addEventListener("click", () => translate(false));
+speakBtn.addEventListener("click", speak);
+
+// fromVoice: true when the text came from the mic; then the translation is
+// also read aloud, completing the speak -> translate -> hear loop.
+async function translate(fromVoice) {
   outEl.textContent = "...";
   metaEl.textContent = "";
+  speakBtn.disabled = true;
   try {
     const res = await fetch(API_URL + "/translate", {
       method: "POST",
@@ -26,8 +37,47 @@ async function translate() {
     }
     outEl.textContent = data.translation;
     metaEl.textContent = data.provider + " - " + data.seconds + "s";
+    lastTranslation = data.translation;
+    lastProvider = data.provider;
+    speakBtn.disabled = false;
+    if (fromVoice) speak();
   } catch (err) {
     outEl.textContent = "Could not reach the server: " + err;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Voice output: POST /speak returns audio (MP3 from OpenAI, WAV from Gemini).
+// ---------------------------------------------------------------------------
+async function speak() {
+  if (!lastTranslation) return;
+  const label = speakBtn.textContent;
+  speakBtn.disabled = true;
+  speakBtn.textContent = "...";
+  try {
+    const res = await fetch(API_URL + "/speak", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: lastTranslation, provider: lastProvider }),
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      metaEl.textContent += " | voice error: " + (data.detail || res.status);
+      return;
+    }
+    const blob = await res.blob();
+    if (player.src) URL.revokeObjectURL(player.src);
+    player.src = URL.createObjectURL(blob);
+    await player.play();
+    metaEl.textContent += " | voice " + (res.headers.get("X-Seconds") || "?") + "s";
+  } catch (err) {
+    // Browsers block autoplay without a recent click; the button still works.
+    metaEl.textContent += err.name === "NotAllowedError"
+      ? " | click Speak to hear it"
+      : " | could not play: " + err;
+  } finally {
+    speakBtn.textContent = label;
+    speakBtn.disabled = false;
   }
 }
 
@@ -98,7 +148,7 @@ function startListening() {
     if (heard) {
       textEl.value = heard;
       micStatusEl.textContent = "";
-      translate();
+      translate(true);
     } else if (!hadError) {
       micStatusEl.textContent = "Didn't catch anything. Try again.";
     }

@@ -27,7 +27,11 @@
   <small id="micstatus"></small>
 
   <div id="out"></div>
+  <!-- Voice output: the translation read aloud by the same provider's
+       text-to-speech model. Plays automatically after a spoken input. -->
+  <button id="speakbtn" title="Hear the translation" disabled>🔊 Speak</button>
   <small id="meta"></small>
+  <audio id="player"></audio>
 
   <script src="script.js"></script>
 </body>
