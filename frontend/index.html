@@ -7,13 +7,15 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h2>English &harr; Bangla translator (PoC)</h2>
+  <h2>English &harr; Qatari Arabic translator (PoC)</h2>
 
-  <textarea id="text" placeholder="Type English or Bangla..."></textarea>
+  <!-- dir="auto": the browser picks left-to-right or right-to-left from the
+       first letter, so Arabic input lines up correctly. -->
+  <textarea id="text" dir="auto" placeholder="Type English or Arabic..."></textarea>
 
   <select id="provider">
-    <option value="gemini" selected>Gemini</option>
-    <option value="openai">OpenAI</option>
+    <option value="gemini">Gemini</option>
+    <option value="openai" selected>OpenAI</option>
   </select>
   <button id="btn">Translate</button>
 
@@ -22,11 +24,11 @@
   <button id="micbtn" title="Speak instead of typing">🎙️</button>
   <select id="miclang" title="Language you will speak">
     <option value="en-US">English</option>
-    <option value="bn-BD">বাংলা</option>
+    <option value="ar-QA">العربية</option>
   </select>
   <small id="micstatus"></small>
 
-  <div id="out"></div>
+  <div id="out" dir="auto"></div>
   <!-- Voice output: the translation read aloud by the same provider's
        text-to-speech model. Plays automatically after a spoken input. -->
   <button id="speakbtn" title="Hear the translation" disabled>🔊 Speak</button>

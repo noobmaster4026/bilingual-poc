@@ -27,6 +27,17 @@ app.add_middleware(
     expose_headers=["X-Seconds"],  # /speak reports its timing in this header
 )
 
+
+# Development convenience: make the browser re-check every file with the
+# server before using a cached copy. Without this, a changed script.js could
+# be ignored by the browser for a while (it kept sending requests without the
+# new "target" field). Revalidation is cheap: unchanged files answer 304.
+@app.middleware("http")
+async def no_cache(request, call_next):
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 # gemini-2.5-flash is no longer offered to new API keys. "-lite" is fast (~2s);
 # set GEMINI_MODEL=gemini-3.5-flash in .env for the larger model (~4-5s).
@@ -63,12 +74,18 @@ def gemini_client(api_version: str | None = None):
         )
     )
 
-# The "bilingual" logic lives entirely in this prompt.
+# The translation logic lives entirely in this prompt. Two languages, so the
+# direction follows from the input: English in, Qatari Arabic out, and back.
 SYSTEM_PROMPT = (
-    "You are a translation engine for a bilingual English-Bangla app. "
-    "If the user's text is English, translate it into natural Bangla. "
-    "If it is Bangla, translate it into natural English. "
-    "Keep names, numbers and tone. Return ONLY the translation, nothing else."
+    "You are a translation engine for a chat app used by English and Qatari Arabic "
+    "speakers. Translate the user's text; never answer it, reply to it or add to it. "
+    "If the text is English, translate it into Qatari Arabic: the Gulf (Khaleeji) "
+    "dialect spoken in Qatar, in Arabic script, the way Qataris write in a chat (for "
+    "example شلونك, وين, الحين, وايد); do not use Modern Standard Arabic unless the "
+    "input is clearly formal. If the text is Arabic in any form (Arabic script, or "
+    "Arabizi written with Latin letters and digits such as 3 and 7), translate it into "
+    "natural, everyday English, not into Arabic script. Keep names, numbers and tone. "
+    "Return ONLY the translation, nothing else."
 )
 
 
