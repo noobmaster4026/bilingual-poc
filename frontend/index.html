@@ -4,64 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f2">
-  <title>Bilingual — English & Qatari Arabic</title>
+  <title>Bilingual — Speak & be understood</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
     <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
     <symbol id="i-sound" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5V4Zm4 4a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
   </svg>
   <div class="shell">
     <header class="site-header">
       <a class="brand" href="./" aria-label="Bilingual home"><span class="brand-mark" aria-hidden="true">b<span>.</span></span>Bilingual</a>
-      <span class="language-pair">English <svg class="icon"><use href="#i-swap"/></svg> <span lang="ar" dir="rtl">عربي قطري</span></span>
+      <span class="header-note"><span></span> Voice translation prototype</span>
     </header>
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow"><span></span> A little less lost in translation</p>
-        <h1 id="page-title">Your words.<br class="mobile-break"> <em>Two languages.</em></h1>
-        <p>Type it or say it. Connect in English and Qatari Arabic.</p>
+        <p class="eyebrow">Good conversations start with a voice</p>
+        <h1 id="page-title">Speak freely. <em>Be understood.</em></h1>
+        <p>Your voice in. A spoken translation out.</p>
       </section>
-      <section class="workspace" aria-label="Translator">
-        <div class="workspace-toolbar">
-          <div class="voice-setting"><label for="provider">Translation voice</label><select id="provider"><option value="gemini">Voice-1</option><option value="openai" selected>Voice-2</option></select></div>
-          <label class="auto-play"><input type="checkbox" id="autoplay" checked><span>Read aloud after speaking</span></label>
+      <section class="workspace" aria-label="Voice translator">
+        <div class="language-settings">
+          <div class="language-field"><label for="source">I’m speaking</label><select id="source"><option value="en">English</option><option value="ar-QA">Qatari Arabic · عربي</option><option value="bn-BD">Bangla · বাংলাদেশ</option></select></div>
+          <button id="swapbtn" class="swap-button" aria-label="Swap spoken and translated languages" title="Swap languages"><svg class="icon"><use href="#i-swap"/></svg></button>
+          <div class="language-field"><label for="target">Translate into</label><select id="target"><option value="en">English</option><option value="ar-QA" selected>Qatari Arabic · عربي</option><option value="bn-BD">Bangla · বাংলাদেশ</option></select></div>
         </div>
-        <div class="panels">
-          <section class="panel input-panel" aria-labelledby="input-title">
-            <div class="panel-heading"><h2 id="input-title">Your message</h2><span class="tag">Auto-detect language</span></div>
-            <label class="sr-only" for="text">Message in English or Arabic</label>
-            <textarea id="text" dir="auto" placeholder="What would you like to say?" aria-describedby="input-hint" spellcheck="true"></textarea>
-            <div class="input-details"><span id="input-hint">English or Arabic, in your own words.</span><button id="clearbtn" class="text-button" disabled>Clear</button></div>
-            <div class="input-actions">
-              <div class="mic-controls"><button id="micbtn" class="icon-button" aria-label="Start microphone" aria-pressed="false" title="Speak your message"><svg class="icon"><use href="#i-mic"/></svg></button><label class="sr-only" for="miclang">Language you will speak</label><select id="miclang" aria-describedby="micstatus"><option value="en-US">Speak English</option><option value="ar-QA">تحدث بالعربية</option></select></div>
-              <button id="btn" class="primary-button" disabled><span id="translate-label">Translate</span><svg class="icon"><use href="#i-arrow"/></svg></button>
-            </div>
-            <p id="micstatus" class="mic-status" role="status"></p>
-          </section>
-          <section class="panel output-panel" aria-labelledby="output-title" aria-busy="false" id="output-panel">
-            <div class="panel-heading"><h2 id="output-title">Translation</h2><span id="result-language" class="tag subtle">Ready when you are</span></div>
-            <div class="result-area">
-              <div id="empty-state" class="empty-state"><div class="language-art" aria-hidden="true"><span>A</span><span lang="ar">ع</span></div><p>A new way to say it.</p><span>Your translation will appear here.</span></div>
-              <div id="out" dir="auto" aria-live="polite" hidden></div>
-            </div>
-            <div class="result-details"><span id="meta" role="status"></span></div>
-            <div class="output-actions"><button id="speakbtn" class="listen-button" disabled><svg class="icon"><use href="#i-sound"/></svg><span id="speak-label">Listen</span></button><button id="copybtn" class="secondary-button" disabled><svg class="icon"><use href="#i-copy"/></svg><span id="copy-label">Copy</span></button></div>
-            <p id="voicestatus" class="voice-status" role="status"></p>
-            <audio id="player" controls hidden aria-label="Spoken translation"></audio>
-          </section>
+        <div class="voice-stage" id="voice-stage" data-state="idle">
+          <div class="stage-top"><div class="voice-setting"><label for="provider">Voice</label><select id="provider"><option value="gemini" selected>Voice-1</option><option value="openai">Voice-2</option></select></div><span class="turn-note">One message at a time · up to 30s</span></div>
+          <div class="stage-content">
+            <div class="waveform" id="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <button id="micbtn" class="mic-button" aria-label="Start recording" aria-pressed="false"><svg class="icon"><use id="mic-icon" href="#i-mic"/></svg><span class="busy-ring" aria-hidden="true"></span></button>
+            <h2 id="status-title" role="status">Tap to speak</h2>
+            <p id="status-hint">Speak your message, then tap again to translate.</p>
+            <div class="session-details"><span id="timer" aria-hidden="true">Ready when you are</span><button id="cancelbtn" class="text-button" hidden>Cancel</button></div>
+          </div>
+          <div class="stage-bottom"><label class="check-label"><input id="autoplay" type="checkbox" checked> Play translation automatically</label><label class="check-label"><input id="showsubtitles" type="checkbox" checked> Show subtitles</label></div>
         </div>
-        <p id="feedback" class="feedback" role="alert" hidden></p>
+        <div id="feedback" class="feedback" role="alert" hidden></div>
+        <section class="translation-result" id="result" aria-label="Translated speech">
+          <div class="result-heading"><span class="eyebrow">The other side of the conversation</span><span id="result-meta"></span></div>
+          <div id="subtitle-section"><p id="out" class="subtitles empty" dir="auto" aria-live="polite">Your translated words will appear here.</p><p id="subtitle-note" hidden>Subtitles aren’t available for this recording. You can still listen.</p></div>
+          <div id="playback" hidden><div class="playback-actions"><button id="replaybtn" class="listen-button"><svg class="icon"><use href="#i-sound"/></svg><span id="replay-label">Replay</span></button><button id="copybtn" class="secondary-button" disabled><svg class="icon"><use href="#i-copy"/></svg><span id="copy-label">Copy subtitles</span></button><button id="clearbtn" class="text-button">Clear</button></div><audio id="player" controls aria-label="Translated voice"></audio><p id="playback-hint" role="status"></p></div>
+        </section>
       </section>
-      <div class="examples"><span>Try a phrase</span><button data-example="Hello, how are you?">Hello, how are you? <span aria-hidden="true">↗</span></button><button data-example="Where is the nearest coffee shop?">Find a coffee shop <span aria-hidden="true">↗</span></button><button data-example="شكراً وايد" lang="ar" dir="rtl">شكراً وايد <span aria-hidden="true">↗</span></button></div>
-      <p class="keyboard-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to translate <span>·</span> Language direction is detected automatically</p>
+      <details id="type-panel" class="type-panel"><summary>Prefer to type? <span>Type instead</span></summary><div class="type-content"><label for="text">Your message</label><textarea id="text" dir="auto" maxlength="2000" placeholder="Type a message in the selected spoken language…"></textarea><div class="type-actions"><span>Hear it in your selected translation language.</span><button id="typebtn" class="primary-button" disabled>Translate & listen</button></div></div></details>
+      <p class="language-note">English, Qatari Arabic & Bangladeshi Bangla <span>·</span> AI-generated voice</p>
     </main>
-    <footer><span>Made for everyday conversations.</span><span>English <span aria-hidden="true">↔</span> Qatari Arabic</span></footer>
+    <footer><span>Made for everyday conversations.</span><span>Speak. Translate. Connect.</span></footer>
   </div>
 </body>
 </html>

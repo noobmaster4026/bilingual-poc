@@ -217,6 +217,11 @@ def speak(req: SpeakRequest):
     )
 
 
+# Direct speech interpretation is independent of the legacy text/TTS routes.
+from voice import router as voice_router
+
+app.include_router(voice_router)
+
 # Serve the frontend folder. Must come AFTER the API routes.
 app.mount(
     "/",

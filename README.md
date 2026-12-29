@@ -1,4 +1,84 @@
-# Bilingual communication app: proof of concept report
+# Bilingual: direct speech-to-speech prototype
+
+## Current prototype
+
+Tap the microphone, speak for up to 30 seconds, then tap again to finish. The browser
+records audio and sends it to `/interpret`; an audio-capable model returns a spoken
+translation and optional subtitles in one model interaction. There is **no browser
+speech recognition, separate transcription API, text translation call, or TTS call**
+in this microphone flow. Subtitles are a transcript of the model's output, not the
+input to a separate speech generator.
+
+- **Voice-1:** Gemini Live (`gemini-live-1` by default).
+- **Voice-2:** OpenAI audio Chat Completions (`gpt-audio-1.5` by default).
+- Source/target choices: English, Qatari Arabic, and Bangladeshi Bengali (Bangla).
+- Tap-to-start/tap-to-finish, microphone level indicator, cancel, automatic playback,
+  pause/replay, optional subtitles, copy subtitles, and a collapsed **Type instead** option.
+- Raw recordings are mono PCM16 at 16 kHz. The backend returns WAV audio. Recordings
+  and results are held in memory; the app does not write them to disk. Audio is sent
+  to the selected provider, whose own data policies still apply.
+
+### Run the demo
+
+```powershell
+.venv\Scripts\python -m uvicorn app:app --reload
+```
+
+Open **http://localhost:8000**, allow microphone access, choose the spoken and target
+languages, and use a short, clear message. Chrome desktop has been exercised in
+automated tests. A phone or another machine requires an HTTPS origin for microphone
+access; opening a local HTML file or an ordinary LAN HTTP URL is not sufficient.
+
+Keep `GEMINI_API_KEY` and `OPENAI_API_KEY` in the ignored `.env` file. Optional settings:
+`GEMINI_AUDIO_MODEL`, `OPENAI_AUDIO_MODEL`, and `OPENAI_AUDIO_VOICE` (default `alloy`).
+The older `GEMINI_MODEL` / `GEMINI_TTS_MODEL` settings only affect the legacy routes.
+The new UI uses `/interpret` exclusively. The old `/translate` and `/speak` routes
+remain for compatibility with the existing benchmark scripts.
+
+### Validation and practical limits
+
+Live generated-speech checks returned playable audio and subtitles for English ↔
+Arabic and English ↔ Bengali on both providers, plus typed English → Bengali.
+Short audio tests took roughly 1.7–7.9 seconds **after recording**, depending on the
+provider; these are sample timings, not a latency guarantee. One Voice-2 Bengali →
+English test omitted a greeting question, so the prompt was strengthened to preserve
+every clause. Translation accuracy, Qatari dialect, and Bangladeshi pronunciation
+still need a native-speaker listening check on the actual demo device. Arabic ↔
+Bengali is selectable but has not been covered by the live language checks.
+
+This is **turn-based direct audio translation**, not simultaneous interpretation.
+The complete response is collected before playback. Subtitles appear with the
+response; they are not word-timed captions. If autoplay is blocked, use the visible
+audio player. Recordings are limited to 0.4–30 seconds; typed messages to 2,000
+characters. Model calls have a 75-second overall timeout and are cancelled when
+the browser disconnects. There is no silent fallback to a text-based pipeline.
+
+Offline regression checks (no paid calls):
+
+```powershell
+.venv\Scripts\python -B -m unittest discover -s tests -v
+node tests/frontend_smoke.cjs
+```
+
+The browser check uses Chrome with a **fake microphone** and simulated API responses.
+It exercises the actual AudioWorklet recorder and resampling, raw audio upload,
+playback, cancellation, permission failures, RTL subtitles, language selectors,
+clipboard, and desktop/mobile layouts. Set `CHROME_PATH` if Chrome is installed
+elsewhere. Screenshots are written to a temporary directory printed by the script.
+
+API references: [Gemini Live API](https://aistudio.google.com/docs/live-api),
+[manual audio turns and output transcription](https://aistudio.google.com/docs/live-api/capabilities),
+[OpenAI audio input and output](https://developers.openai.com/api/docs/guides/audio-chat-completions).
+
+The prior text-first version is preserved in GitHub at commit
+[`bdee7dd`](https://github.com/noobmaster4026/bilingual-poc/commit/bdee7ddf3ecf10a54b80da418d946d1872fcc682).
+
+---
+
+# Historical proof of concept report (previous text/TTS architecture)
+
+The report below documents the earlier prototype and benchmarks, not the current
+direct-audio interface.
 
 Status: early stage. Covers work done on 5 and 6 December 2026.
 
