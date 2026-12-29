@@ -1,0 +1,5 @@
+﻿id,category,expect,target,text,model,model_name,run,seconds,output,error,direction_ok,bengali_ratio,mixed_tokens,latin_tokens,formality,extra_text
+1,greeting,bn,bn,Good morning! Did you sleep well?,openai,gpt-4o-mini,1,2.29,শুভ সকাল! তুমি ভালো ঘুমিয়েছ?,,True,1.0,,,tumi,False
+1,greeting,bn,bn,Good morning! Did you sleep well?,gemini,gemini-3.5-flash-lite,1,1.69,সুপ্রভাত! তোমার কি ভালো ঘুম হয়েছে?,,True,1.0,,,tumi,False
+15,daily,en,en,"আমার মাথা ব্যথা করছে, আজ ক্লাসে যাব না।",openai,gpt-4o-mini,1,0.81,"I have a headache, I won't go to class today.",,True,0.0,,"I have a headache, I won't go to class today.",,False
+15,daily,en,en,"আমার মাথা ব্যথা করছে, আজ ক্লাসে যাব না।",gemini,gemini-3.5-flash-lite,1,0.51,"I have a headache, I won't go to class today.",,True,0.0,,"I have a headache, I won't go to class today.",,False

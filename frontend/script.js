@@ -1,158 +1,273 @@
-// Empty string = same server that served this page.
-// If you open index.html separately, set this to "http://127.0.0.1:8000".
 const API_URL = "";
-
-const textEl = document.getElementById("text");
-const providerEl = document.getElementById("provider");
-const outEl = document.getElementById("out");
-const metaEl = document.getElementById("meta");
-const btn = document.getElementById("btn");
-const speakBtn = document.getElementById("speakbtn");
-const player = document.getElementById("player");
-
-// The last successful translation and which provider made it, so the voice
-// output always matches the model that translated (even if the dropdown changes).
+const $ = id => document.getElementById(id);
+const textEl = $("text");
+const providerEl = $("provider");
+const outEl = $("out");
+const player = $("player");
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let lastTranslation = "";
 let lastProvider = "";
+let translationRequest = null;
+let audioRequest = null;
+let audioUrl = "";
+let recognition = null;
+let revision = 0;
+let voiceTimer = null;
+let copyTimer = null;
 
-btn.addEventListener("click", () => translate(false));
-speakBtn.addEventListener("click", speak);
+function voiceName(provider) {
+  return Array.from(providerEl.options).find(option => option.value === provider)?.textContent || "Selected voice";
+}
 
-// fromVoice: true when the text came from the mic; then the translation is
-// also read aloud, completing the speak -> translate -> hear loop.
-async function translate(fromVoice) {
-  outEl.textContent = "...";
-  metaEl.textContent = "";
-  speakBtn.disabled = true;
+function feedback(message = "") {
+  $("feedback").textContent = message;
+  $("feedback").hidden = !message;
+}
+
+function updateControls() {
+  const listening = Boolean(recognition);
+  $("btn").disabled = !textEl.value.trim() || Boolean(translationRequest) || listening;
+  $("translate-label").textContent = translationRequest ? "Translating…" : "Translate";
+  $("btn").classList.toggle("working", Boolean(translationRequest));
+  $("clearbtn").disabled = !textEl.value && !lastTranslation && !listening;
+  $("speakbtn").disabled = !lastTranslation || Boolean(audioRequest) || listening;
+  $("speakbtn").classList.toggle("working", Boolean(audioRequest));
+  $("speak-label").textContent = audioRequest ? "Preparing…" : !player.paused ? "Pause" : audioUrl ? "Listen again" : "Listen";
+  $("copybtn").disabled = !lastTranslation;
+  $("micbtn").disabled = !SpeechRecognition;
+  $("micbtn").classList.toggle("listening", listening);
+  $("micbtn").setAttribute("aria-pressed", String(listening));
+  $("micbtn").setAttribute("aria-label", listening ? "Stop microphone" : "Start microphone");
+  $("miclang").disabled = listening;
+  providerEl.disabled = listening;
+  textEl.readOnly = listening;
+  document.querySelectorAll("[data-example]").forEach(button => { button.disabled = listening; });
+  $("output-panel").setAttribute("aria-busy", String(Boolean(translationRequest)));
+}
+
+function resetResult() {
+  revision++;
+  translationRequest?.abort();
+  audioRequest?.abort();
+  translationRequest = null;
+  audioRequest = null;
+  clearInterval(voiceTimer);
+  clearTimeout(copyTimer);
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  player.hidden = true;
+  if (audioUrl) URL.revokeObjectURL(audioUrl);
+  audioUrl = "";
+  lastTranslation = "";
+  lastProvider = "";
+  outEl.textContent = "";
+  outEl.hidden = true;
+  $("empty-state").hidden = false;
+  $("meta").textContent = "";
+  $("voicestatus").textContent = "";
+  $("result-language").textContent = "Ready when you are";
+  $("copy-label").textContent = "Copy";
+  feedback();
+  updateControls();
+}
+
+async function translate(fromVoice = false) {
+  const text = textEl.value.trim();
+  if (!text || translationRequest || recognition) return;
+  resetResult();
+  const currentRevision = revision;
+  const controller = new AbortController();
+  translationRequest = controller;
+  $("empty-state").hidden = true;
+  outEl.hidden = false;
+  outEl.textContent = "Finding the right words…";
+  $("result-language").textContent = "Translating";
+  updateControls();
   try {
-    const res = await fetch(API_URL + "/translate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: textEl.value, provider: providerEl.value }),
+    const response = await fetch(API_URL + "/translate", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, provider: providerEl.value }), signal: controller.signal,
     });
-    const data = await res.json();
-    if (!res.ok) {
-      outEl.textContent = "Error: " + (data.detail || res.status);
-      return;
-    }
-    outEl.textContent = data.translation;
-    metaEl.textContent = data.provider + " - " + data.seconds + "s";
+    if (!response.ok) throw new Error("translation");
+    const data = await response.json();
+    if (currentRevision !== revision) return;
+    if (!data.translation?.trim()) throw new Error("empty");
     lastTranslation = data.translation;
     lastProvider = data.provider;
-    speakBtn.disabled = false;
-    if (fromVoice) speak();
-  } catch (err) {
-    outEl.textContent = "Could not reach the server: " + err;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Voice output: POST /speak returns audio (MP3 from OpenAI, WAV from Gemini).
-// ---------------------------------------------------------------------------
-async function speak() {
-  if (!lastTranslation) return;
-  const label = speakBtn.textContent;
-  speakBtn.disabled = true;
-  speakBtn.textContent = "...";
-  try {
-    const res = await fetch(API_URL + "/speak", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: lastTranslation, provider: lastProvider }),
-    });
-    if (!res.ok) {
-      const data = await res.json().catch(() => ({}));
-      metaEl.textContent += " | voice error: " + (data.detail || res.status);
-      return;
-    }
-    const blob = await res.blob();
-    if (player.src) URL.revokeObjectURL(player.src);
-    player.src = URL.createObjectURL(blob);
-    await player.play();
-    metaEl.textContent += " | voice " + (res.headers.get("X-Seconds") || "?") + "s";
-  } catch (err) {
-    // Browsers block autoplay without a recent click; the button still works.
-    metaEl.textContent += err.name === "NotAllowedError"
-      ? " | click Speak to hear it"
-      : " | could not play: " + err;
+    outEl.textContent = lastTranslation;
+    const isArabic = /[\u0600-\u06ff]/.test(lastTranslation);
+    outEl.lang = isArabic ? "ar-QA" : "en";
+    $("result-language").textContent = isArabic ? "Qatari Arabic" : "English";
+    $("meta").textContent = `${voiceName(lastProvider)} · ${data.seconds}s`;
+  } catch (error) {
+    if (currentRevision !== revision || error.name === "AbortError") return;
+    outEl.hidden = true;
+    $("empty-state").hidden = false;
+    $("result-language").textContent = "Try again";
+    feedback("We couldn’t translate that just now. Check your connection and try again, or choose another voice.");
   } finally {
-    speakBtn.textContent = label;
-    speakBtn.disabled = false;
+    if (currentRevision === revision) {
+      translationRequest = null;
+      updateControls();
+    }
+  }
+  if (currentRevision === revision && lastTranslation && fromVoice && $("autoplay").checked) speak();
+}
+
+async function playAudio(currentRevision) {
+  try {
+    await player.play();
+    if (currentRevision === revision) $("voicestatus").textContent = "Use the player to pause or replay your translation.";
+  } catch (error) {
+    if (currentRevision !== revision) return;
+    $("voicestatus").textContent = error.name === "NotAllowedError"
+      ? "Your audio is ready. Press play below to listen."
+      : "Audio couldn’t play. Try the player below or translate again.";
+  }
+  updateControls();
+}
+
+async function speak() {
+  if (!lastTranslation || audioRequest || recognition) return;
+  if (!player.paused) { player.pause(); return; }
+  const currentRevision = revision;
+  if (audioUrl) { await playAudio(currentRevision); return; }
+  feedback();
+  const controller = new AbortController();
+  audioRequest = controller;
+  const started = Date.now();
+  const updateWait = () => {
+    const seconds = Math.floor((Date.now() - started) / 1000);
+    $("voicestatus").textContent = seconds < 10
+      ? `Preparing your audio with ${voiceName(lastProvider)}…`
+      : `Still preparing your audio · ${seconds}s. You can keep reading while you wait.`;
+  };
+  updateWait();
+  voiceTimer = setInterval(updateWait, 1000);
+  updateControls();
+  try {
+    const response = await fetch(API_URL + "/speak", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: lastTranslation, provider: lastProvider }), signal: controller.signal,
+    });
+    if (!response.ok) throw new Error("voice");
+    const blob = await response.blob();
+    if (currentRevision !== revision) return;
+    if (!blob.size || !blob.type.startsWith("audio/")) throw new Error("empty audio");
+    clearInterval(voiceTimer);
+    audioUrl = URL.createObjectURL(blob);
+    player.src = audioUrl;
+    player.hidden = false;
+    await playAudio(currentRevision);
+  } catch (error) {
+    if (currentRevision !== revision || error.name === "AbortError") return;
+    $("voicestatus").textContent = "Audio couldn’t be prepared. Press Listen to try again.";
+  } finally {
+    if (currentRevision === revision) {
+      clearInterval(voiceTimer);
+      audioRequest = null;
+      updateControls();
+    }
   }
 }
 
-// ---------------------------------------------------------------------------
-// Voice input: browser Web Speech API (Chrome and Edge; not Firefox/Safari).
-// Flow: click mic -> speak -> text appears in the box -> translate() runs.
-// ---------------------------------------------------------------------------
-const micBtn = document.getElementById("micbtn");
-const micLangEl = document.getElementById("miclang");
-const micStatusEl = document.getElementById("micstatus");
-
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recognition = null; // non-null while listening
-
-if (!SpeechRecognition) {
-  micBtn.disabled = true;
-  micStatusEl.textContent = "Voice input is not supported in this browser. Use Chrome or Edge.";
-} else {
-  micBtn.addEventListener("click", () => {
-    if (recognition) {
-      recognition.stop(); // second click = stop early
-    } else {
-      startListening();
-    }
-  });
+function stopListening() {
+  if (!recognition) return;
+  const active = recognition;
+  recognition = null;
+  active.abort();
+  $("micstatus").textContent = "";
+  updateControls();
 }
 
 function startListening() {
-  recognition = new SpeechRecognition();
-  recognition.lang = micLangEl.value; // the recogniser cannot auto-detect
-  recognition.interimResults = true;  // show words while they are recognised
-  recognition.continuous = false;     // stop by itself after a pause
-  let finalText = "";
+  if (!SpeechRecognition) return;
+  resetResult();
+  const active = new SpeechRecognition();
+  recognition = active;
+  active.lang = $("miclang").value;
+  active.interimResults = true;
+  active.continuous = false;
+  let heard = "";
   let hadError = false;
-
-  recognition.onstart = () => {
-    micBtn.classList.add("listening");
-    micStatusEl.textContent = "Listening... speak now. Click the mic again to stop.";
-    textEl.value = "";
-    outEl.textContent = "";
-    metaEl.textContent = "";
+  active.onstart = () => {
+    if (recognition !== active) return;
+    $("micstatus").textContent = "Listening… speak now. Press the microphone again to finish.";
   };
-
-  recognition.onresult = (event) => {
-    let interim = "";
-    for (const result of event.results) {
-      if (result.isFinal) finalText += result[0].transcript;
-      else interim += result[0].transcript;
-    }
-    textEl.value = finalText || interim;
+  active.onresult = event => {
+    if (recognition !== active) return;
+    // Rebuild the transcript: interim events also include previous final results.
+    heard = Array.from(event.results, result => result[0].transcript).join(" ");
+    textEl.value = heard;
+    updateControls();
   };
-
-  recognition.onerror = (event) => {
+  active.onerror = event => {
+    if (recognition !== active) return;
     hadError = true;
     const messages = {
-      "not-allowed": "Microphone access is blocked. Allow the mic for this page and try again.",
-      "no-speech": "No speech detected. Try again and speak a little louder.",
-      "audio-capture": "No microphone found.",
-      "network": "The speech service could not be reached (it needs internet).",
+      "not-allowed": "Microphone access is blocked. Allow it in your browser’s site settings.",
+      "service-not-allowed": "Speech recognition is unavailable in this browser. You can still type your message.",
+      "no-speech": "No speech detected. Press the microphone to try again.",
+      "audio-capture": "No microphone found. Connect one or type your message.",
+      "network": "The speech service couldn’t connect. Check your connection and try again.",
     };
-    micStatusEl.textContent = messages[event.error] || "Voice error: " + event.error;
+    $("micstatus").textContent = messages[event.error] || "The microphone stopped. Try again or type your message.";
   };
-
-  recognition.onend = () => {
+  active.onend = () => {
+    if (recognition !== active) return;
     recognition = null;
-    micBtn.classList.remove("listening");
-    const heard = (finalText || textEl.value).trim();
-    if (heard) {
-      textEl.value = heard;
-      micStatusEl.textContent = "";
+    updateControls();
+    if (!hadError && heard.trim()) {
+      $("micstatus").textContent = "";
       translate(true);
     } else if (!hadError) {
-      micStatusEl.textContent = "Didn't catch anything. Try again.";
+      $("micstatus").textContent = "We didn’t catch anything. Press the microphone to try again.";
     }
   };
-
-  recognition.start();
+  updateControls();
+  try { active.start(); } catch {
+    recognition = null;
+    $("micstatus").textContent = "The microphone couldn’t start. Try again or type your message.";
+    updateControls();
+  }
 }
+
+$("btn").addEventListener("click", () => translate());
+$("speakbtn").addEventListener("click", speak);
+$("micbtn").addEventListener("click", () => recognition ? recognition.stop() : startListening());
+$("clearbtn").addEventListener("click", () => {
+  stopListening();
+  textEl.value = "";
+  resetResult();
+  $("micstatus").textContent = SpeechRecognition ? "" : "Microphone input isn’t supported here. You can still type your message.";
+  textEl.focus();
+});
+textEl.addEventListener("input", resetResult);
+providerEl.addEventListener("change", resetResult);
+textEl.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") { event.preventDefault(); translate(); }
+});
+document.querySelectorAll("[data-example]").forEach(button => {
+  button.addEventListener("click", () => {
+    textEl.value = button.dataset.example;
+    resetResult();
+    textEl.focus();
+  });
+});
+$("copybtn").addEventListener("click", async () => {
+  if (!lastTranslation) return;
+  const currentRevision = revision;
+  try {
+    await navigator.clipboard.writeText(lastTranslation);
+    if (currentRevision !== revision) return;
+    $("copy-label").textContent = "Copied!";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { $("copy-label").textContent = "Copy"; }, 2000);
+  } catch {
+    if (currentRevision === revision) feedback("Copy isn’t available here. Select the translation text and copy it manually.");
+  }
+});
+["play", "pause", "ended"].forEach(event => player.addEventListener(event, updateControls));
+if (!SpeechRecognition) $("micstatus").textContent = "Microphone input isn’t supported here. You can still type your message.";
+updateControls();

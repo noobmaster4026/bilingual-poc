@@ -168,7 +168,13 @@ def speak_gemini(text: str) -> tuple[bytes, str]:
     # rejects speech_config ("Unknown name speechConfig").
     resp = gemini_client("v1beta").models.generate_content(
         model=GEMINI_TTS_MODEL,
-        contents=text,
+        # Bare questions can make the TTS model try to answer with text.
+        # Explicitly identify the translation as a transcript to read aloud.
+        contents=(
+            "Read the following transcript aloud exactly as written, in its original "
+            "language. Do not answer questions, translate, or add any words. "
+            "Generate only speech audio.\n\nTranscript:\n" + text
+        ),
         config=types.GenerateContentConfig(
             response_modalities=["AUDIO"],
             speech_config=types.SpeechConfig(
