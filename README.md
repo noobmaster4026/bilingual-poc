@@ -71,7 +71,7 @@ API references: [Gemini Live API](https://aistudio.google.com/docs/live-api),
 [OpenAI audio input and output](https://developers.openai.com/api/docs/guides/audio-chat-completions).
 
 The prior text-first version is preserved in GitHub at commit
-[`bdee7dd`](https://github.com/noobmaster4026/bilingual-poc/commit/bdee7ddf3ecf10a54b80da418d946d1872fcc682).
+[`8a8ee25`](https://github.com/noobmaster4026/bilingual-poc/commit/8a8ee25520efe488d2ba9391f06e0834d66e54fd).
 
 ---
 
